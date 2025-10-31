@@ -2,14 +2,14 @@ import React, { useState } from "react";
 import Arrow_back from "../Assets/arrow_back.png";
 import "./Otp.css";
 
-const Otp = ({ email }) => {
-  const [code, setCode] = useState(Array(6).fill("")); 
+const Otp = ({ email, onOtpSuccess, onBack }) => {
+  const [code, setCode] = useState(Array(6).fill(""));
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
   const handleChange = (e, index) => {
     const val = e.target.value;
-    if (/^\d?$/.test(val)) { 
+    if (/^\d?$/.test(val)) {
       const newCode = [...code];
       newCode[index] = val;
       setCode(newCode);
@@ -24,7 +24,9 @@ const Otp = ({ email }) => {
   const handleVerify = async () => {
     try {
       const res = await fetch(
-        `http://localhost:8080/auth/validate?email=${email}&code=${code.join("")}`,
+        `http://localhost:8080/auth/validate?email=${email}&code=${code.join(
+          ""
+        )}`,
         { method: "POST" }
       );
 
@@ -46,8 +48,12 @@ const Otp = ({ email }) => {
       <div className="header">
         <div className="titlecontainer">
           <h1 className="title">Login</h1>
-          <div className="arrow-back">
-            <img src={Arrow_back} alt="" />
+          <div
+            className="arrow-back"
+            onClick={onBack}
+            style={{ cursor: "pointer" }}
+          >
+            <img src={Arrow_back} alt="Back" />
           </div>
         </div>
         <div className="underline"></div>
