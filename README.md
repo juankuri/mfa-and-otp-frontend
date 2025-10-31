@@ -1,70 +1,53 @@
-# Getting Started with Create React App
+# MFA & OTP Authentication System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Project Description
+This project implements a secure authentication system that combines **traditional login** with **One-Time Password (OTP) verification** sent via email.  
+It allows users to:
+- Register with email, username, and password
+- Log in using email and password
+- Receive an OTP to verify their login for enhanced security
+- Validate the OTP to complete authentication
 
-## Available Scripts
+## How to Run
 
-In the project directory, you can run:
+### Backend (Spring Boot)
+1. Install **Java 17+** and **PostgreSQL**.
+2. Create the database `otp` in PostgreSQL using the provided schema.
+3. Configure your database connection in `application.properties`.
+4. Run the backend:
+   ```bash
+   ./mvnw spring-boot:run
+5. Backend endpoints:
+    POST /user → create a new user (signup)
+    POST /auth/login → login
+    POST /auth/validate → verify OTP
 
-### `npm start`
+### Frontend
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. Navigate to the frontend project folder.
+2. Install dependencies:
+3. npm install
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Start the React application:
 
-### `npm test`
+1. npm start
+2. The frontend will open in your browser at http://localhost:3000.
+3. The app will guide the user through login, signup, and OTP verification.
+4. Make sure both frontend and backend are running at the same time.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Example Flow: Login + OTP
 
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Go to SignUp page
+2. Enter username, email, password, and confirm password.
+3. Check you have entered all infromation.
+4. Click Sign Up.
+5. If successful, you are redirected to the Login screen.
+6. On Login*
+7. Enter your registered email and password.
+8. Click Login.
+9. If credentials are correct, you are redirected to the OTP screen.
+10. OTP Verification
+11. Check your email for the 6-digit OTP.
+12. Enter the OTP in the input fields.
+13. Click Verify OTP.
+14. If the OTP is correct, you will see a success message: OTP Verified! Logged in.
