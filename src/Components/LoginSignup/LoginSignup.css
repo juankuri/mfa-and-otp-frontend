@@ -70,6 +70,16 @@
   background: transparent;
   border: none;
   outline: none;
+  color: #1f1f1f;
+  font-size: 19px;
+}
+
+.input::placeholder {
+  height: 50px;
+  width: 400px;
+  background: transparent;
+  border: none;
+  outline: none;
   color: #797979;
   font-size: 19px;
 }
@@ -84,7 +94,8 @@
 
 .txtfield{
   color: #2a006e;
-  margin-left: 65px;
+  margin-left: 60px;
+  text-align: left;
   margin-bottom: 8px;
 }
 

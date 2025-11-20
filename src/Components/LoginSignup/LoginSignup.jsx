@@ -4,6 +4,7 @@ import "./LoginSignup.css";
 import user_icon from "../Assets/person.png";
 import mail_icon from "../Assets/mail.png";
 import password_icon from "../Assets/password.png";
+import Spamham from "../Spamham/Spamham";
 
 const LoginSignup = ({ onLoginSuccess }) => {
   const [action, setAction] = useState("Login");
@@ -30,7 +31,7 @@ const LoginSignup = ({ onLoginSuccess }) => {
 
       console.log("Backend response:", text);
       setError("");
-      onLoginSuccess(email); 
+      onLoginSuccess(email);
     } catch (err) {
       console.error("Fetch error:", err);
       setError("Server error");
@@ -65,9 +66,10 @@ const LoginSignup = ({ onLoginSuccess }) => {
 
       console.log("Signup success:", data);
       setError("");
-      setAction("Login"); 
+      setAction("Login");
     } catch (err) {
       console.error("Fetch error:", err);
+
       setError("Server error");
     }
   };
@@ -167,7 +169,11 @@ const LoginSignup = ({ onLoginSuccess }) => {
               />
             </div>
 
-            <div className="link" id="link-signup" onClick={() => setAction("Login")}>
+            <div
+              className="link"
+              id="link-signup"
+              onClick={() => setAction("Login")}
+            >
               Already have an account? <span>Click here!</span>
             </div>
           </>

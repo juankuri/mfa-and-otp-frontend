@@ -37,6 +37,7 @@ const Otp = ({ email, onOtpSuccess, onBack }) => {
       } else {
         setSuccess("OTP Verified! Logged in.");
         setError("");
+        onOtpSuccess();
       }
     } catch (err) {
       setError("Server error");

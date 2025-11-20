@@ -1,0 +1,44 @@
+.spamham-container {
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  margin-top: 150px;
+  width: 600px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 11px;
+}
+
+.spamham-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 90%;
+  margin: 0 auto 15px auto;
+}
+
+.spamham-title {
+  color: #3c009d;
+  font-size: 38px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.spamham-underline {
+  width: 440px;
+  height: 6px;
+  background: #3c009d;
+  border-radius: 9px;
+  margin-top: 8px;
+}
+
+.spamham-description {
+  margin-top: 20px;
+  color: #1f1f1f;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.progress-bar {
+  background-color: #3c009d !important;
+}
